@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeAxys</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;200;300;400;500;700;900&display=swap">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="{{url_for('static', filename='css/index.css')}}">
+
+
+</head>
+<body>
+    <div class="conteiner">
+        
+        <header>
+            <picture>
+                <img class="code" src="{{url_for('static', filename='img/CodeAxys.png')}}" alt="#">
+                <img class="code" src="{{url_for('static', filename='img/menu.svg')}}" alt="#">
+            </picture>       
+            
+            
+        </header>
+        <main>
+            <h2 style="text-align: center;">{{ nota.nome }}</h2>
+            <div class="d-grid gap-2 col-3">
+                <a href="{{ url_for('AdicionarInfo',nota_id= nota.id) }}" class="btn btn-primary" style="max-width: 200px;">Adicionar informações</a>
+            </div>
+       
+
+
+            <div class="categoria">
+                {% for info in nota.informacoes %}
+                <a href="{{url_for('listarNota',id=nota.id )}}" style="text-decoration: none;"></a>
+                    <div class="card bg-warning text-dark mb-3" style="width: 180px; height: 140px;">
+                        <div class="card-body">
+                            <h5 class="card-title" style="text-align: center;">{{ info.nome }} : {{info.informacao}}</h5>
+                        </div>
+                    </div>
+                </a>
+                {%endfor%}
+          
+            </div>
+
+
+        </main>
+        <footer>
+            <!-- <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Aut ullam quo cupiditate fugiat, facilis, nihil hic velit quaerat deleniti magnam ad tempora reiciendis aspernatur debitis maxime quasi qui, ratione libero.</p> -->
+
+        </footer>
+    </div>
+    
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</body>
+</html>
